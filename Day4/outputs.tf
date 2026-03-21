@@ -8,11 +8,6 @@ output "asg_name" {
   value       = aws_autoscaling_group.web_asg.name
 }
  
-output "target_group_arn" {
-  description = "ARN of the Target Group"
-  value       = aws_lb_target_group.web_tg.arn
-}
- 
 output "vpc_id" {
   description = "Default VPC used for deployment"
   value       = data.aws_vpc.default.id
