@@ -7,7 +7,7 @@ resource "aws_s3_bucket" "terraform_state" {
 
 # prevent accidentally deletion of the bucket
   lifecycle {
-    prevent_destroy = true
+    prevent_destroy = false
   }
 }
 
