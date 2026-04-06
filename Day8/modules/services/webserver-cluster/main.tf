@@ -101,7 +101,6 @@ resource "aws_launch_template" "web-template" {
   }
 }
 
-
 resource "aws_lb" "web_lb" {
   name = "${var.cluster_name}-web-lb"
   internal = false
@@ -132,7 +131,6 @@ resource "aws_lb_target_group" "web_tg" {
   }
 }
 
- 
 resource "aws_lb_listener" "http" {
   load_balancer_arn = aws_lb.web_lb.arn
   port = local.app_port
@@ -161,7 +159,6 @@ resource "aws_autoscaling_group" "web_asg" {
   # Use ELB health checks so unhealthy instances are replaced
   health_check_type         = "ELB"
   health_check_grace_period = 60
-
 
   tag {
     key                 = "Name"
